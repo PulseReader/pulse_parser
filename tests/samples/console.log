@@ -8,3 +8,6 @@
 14:10:52.300 [worker-3] TRACE polling
 2026-12-22 14:10:53 INFORMATION is not a level
 Listening on port 8080
+09:12:28 · [INFRA] · INFO ❯ SESSION START · pid: 114394
+09:12:29.250 · [WORKER] · WARN ❯ slow query · ms: 900
+09:12:30 · [WORKER] · INFO ❯ AQE: Cache HIT · cache=HIT · took: 108.353092ms · db.statement: SELECT 1 AS a · read 5 / written 0 rows · queue_depth: 0

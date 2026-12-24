@@ -8,3 +8,6 @@ no match
 2026-12-22 14:10:52.300 | TRACE | polling | thread=worker-3
 no match
 no match
+2026-12-22 09:12:28.000 | INFO | SESSION START | logger=INFRA; pid=114394
+2026-12-22 09:12:29.250 | WARN | slow query | logger=WORKER; ms=900
+2026-12-22 09:12:30.000 | INFO | AQE: Cache HIT · read 5 / written 0 rows | logger=WORKER; cache=HIT; took=108.353092ms; db.statement=SELECT 1 AS a; queue_depth=0
