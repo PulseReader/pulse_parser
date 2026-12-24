@@ -1,0 +1,9 @@
+2026-12-22 14:10:42.000 | 40 | payment gateway timed out | order=88450; ms=30000
+2026-12-22 14:10:43.250 | warning | disk "data" is 91% full | disk={"mount":"/data","used":91}
+2026-12-22 14:10:44.000 | info | server started | status=200; tags=["a","b"]; ok=true; user=null
+2026-12-22 14:10:45.007 | ERROR | job failed | 
+2026-12-22 14:10:46.000 | - | zone after a space | 
+2026-12-22 14:10:47.000 | - | zone by name | 
+- | - | - | event=no time or level here
+no match
+no match

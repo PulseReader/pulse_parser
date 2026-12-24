@@ -1,0 +1,7 @@
+2026-12-22 14:10:44.000 | warn | retry scheduled | job=capture-612; attempt=2; wait=15s
+2026-12-22 14:10:45.000 | info | said "hello" | path=/checkout; status=200; empty=
+2026-12-22 14:10:46.500 | error | timeout | code=ETIMEDOUT
+- | debug | no time on this line | caller=main.go:42
+2026-11-30 23:59:01.000 | notice | split date and time | date=2026-11-30; devname=fw-01
+no match
+no match

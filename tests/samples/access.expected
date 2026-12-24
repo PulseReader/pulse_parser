@@ -1,0 +1,6 @@
+2026-12-22 14:10:46.000 | error | POST /checkout HTTP/1.1 | client=10.0.4.17; status=504; bytes=182; agent=curl/8.5.0
+2026-12-22 14:10:47.000 | info | GET /orders/88450 HTTP/1.1 | client=203.0.113.9; user=alice; status=200; bytes=5120; referrer=https://shop.example/cart; agent=Mozilla/5.0 (Macintosh)
+2026-12-22 14:10:48.000 | warn | GET /missing HTTP/2.0 | client=2001:db8::1; status=404; bytes=0
+2026-12-22 14:10:49.000 | info | GET /a?q=\"x\" HTTP/1.1 | client=198.51.100.4; status=301
+- | info | GET / HTTP/1.1 | client=10.0.4.17; status=200; bytes=1
+no match

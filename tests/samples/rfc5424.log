@@ -1,0 +1,5 @@
+<165>1 2026-12-22T14:10:45.003Z prod-web-02 sshd 2211 ID47 - Accepted publickey for deploy from 10.0.4.17
+<34>1 2026-12-22T19:40:46+05:30 mymachine su - ID47 - 'su root' failed for lonvick on /dev/pts/8
+<11>1 2026-12-22T14:10:47Z host app 812 REQ [meta id="7" note="a \] bracket"][origin ip="10.0.0.1"] request failed
+<14>1 - - - - - -
+Dec 22 14:10:45 prod-web-02 sshd[2211]: not this format

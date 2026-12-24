@@ -1,0 +1,7 @@
+ts=2026-12-22T14:10:44Z level=warn msg="retry scheduled" job=capture-612 attempt=2 wait=15s
+time="2026-12-22 14:10:45" level=info msg="said \"hello\"" path=/checkout status=200 empty=
+ts=1797948646.5 lvl=error message=timeout code=ETIMEDOUT
+level=debug caller=main.go:42 msg="no time on this line"
+date=2026-11-30 time=23:59:01 devname=fw-01 level=notice msg="split date and time"
+just some words key=value
+single=pair

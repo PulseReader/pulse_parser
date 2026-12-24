@@ -1,0 +1,12 @@
+[package]
+name = "pulse_parsers"
+version = "0.1.0"
+edition = "2024"
+description = "The log formats PulseReader reads on its own: JSON, Logfmt, Syslog, access and console logs"
+publish = false
+
+[dependencies]
+pulse_core = { git = "ssh://git@github.com/PulseReader/pulse_core.git", branch = "main" }
+regex = "1"
+serde = "1"
+serde_json = { version = "1", features = ["raw_value"] }

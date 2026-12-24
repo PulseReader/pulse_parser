@@ -1,0 +1,7 @@
+2026-12-22 14:10:45.000 | - | Accepted publickey for deploy from 10.0.4.17 | host=prod-web-02; process=sshd; pid=2211
+2026-12-02 03:00:01.000 | - | (root) CMD (run-parts /etc/cron.daily) | host=prod-web-02; process=CRON; pid=991
+2026-12-22 14:10:48.000 | info | Started Daily apt upgrade. | priority=30; host=db-01; process=systemd
+2026-12-22 14:10:49.000 | - | [ 1234.567] usb 1-1: new device | host=db-01; process=kernel
+2026-12-22 14:10:50.000 | - | last message repeated 3 times | host=db-01
+2026-12-22 14:10:51.123 | - | reload complete | host=web-03; process=nginx; pid=77
+2026-01-05 09:00:00.000 | - | from the year before the file was written | host=web-03; process=app

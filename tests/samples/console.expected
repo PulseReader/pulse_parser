@@ -1,0 +1,10 @@
+2026-12-22 14:10:46.502 | INFO | Server listening on port 8080 | thread=main
+2026-12-22 14:10:47.000 | WARN | queue depth above limit | 
+2026-12-22 14:10:48.001 | ERROR | 4121 --- [nio-8080-exec-1] c.e.OrderService : order failed | 
+no match
+2026-12-22 14:10:49.118 | CRITICAL | card processor unreachable | logger=payments.worker
+2026-12-22 14:10:50.000 | error | 812#0: *17 upstream timed out | 
+2026-12-22 14:10:51.000 | DEBUG | cache warmed | 
+2026-12-22 14:10:52.300 | TRACE | polling | thread=worker-3
+no match
+no match
