@@ -1,6 +1,9 @@
-use std::{fs, path::Path};
+use std::{collections::HashMap, fs, path::Path, sync::Arc};
 
-use pulse_core::{Clock, FieldRole, FileInfo, Format, SECOND, timestamp};
+use pulse_core::{
+    Assembler, Clock, FieldRole, FileInfo, Format, Formats, MIXED_FORMATS, SECOND, Severity,
+    SourceId, timestamp,
+};
 use pulse_parsers::{Access, Console, Json, Logfmt, Rfc3164, Rfc5424, built_in};
 
 fn file() -> FileInfo {
@@ -125,4 +128,67 @@ fn a_time_without_a_zone_is_read_in_the_zone_given() {
     ] {
         assert_eq!(format.parse(line, &file()).unwrap().at, expected, "{line}");
     }
+}
+
+#[test]
+fn one_log_can_mix_formats() {
+    let zone = Clock::UTC;
+    let preferred: Arc<dyn Format> = Arc::new(Json::new(zone));
+    let formats = Formats::new(Some(preferred), built_in(zone));
+    let mut assembler = Assembler::new(SourceId(1), formats, HashMap::new());
+    let lines = [
+        r#"{"ts":"2026-12-22T14:00:00Z","level":"info","msg":"json"}"#,
+        r#"ts=2026-12-22T14:00:01Z level=warn msg="logfmt""#,
+        "<134>Dec 22 14:00:02 web01 nginx[812]: syslog",
+        "2026-12-22T14:00:03Z ERROR console",
+        "    at handler.rs:10 key=value other=2",
+        "Caused by: timed out",
+    ];
+    let mut out = Vec::new();
+    for (offset, line) in lines.iter().enumerate() {
+        assembler.push(&file(), 1, offset as u64, line, &mut out);
+    }
+    assembler.end(&file(), &mut out);
+
+    let messages: Vec<_> = out.iter().map(|line| &*line.message).collect();
+    assert_eq!(
+        messages,
+        [
+            "json",
+            "logfmt",
+            "syslog",
+            "console",
+            "    at handler.rs:10 key=value other=2",
+            "Caused by: timed out",
+        ]
+    );
+    let start = timestamp("2026-12-22T14:00:00Z").unwrap();
+    let times: Vec<_> = out
+        .iter()
+        .map(|line| (line.id.at - start) / SECOND)
+        .collect();
+    assert_eq!(times, [0, 1, 2, 3, 3, 3]);
+    assert!(
+        matches!(&out[5].severity, Some(Severity::Name(name)) if name == "ERROR")
+            || matches!(out[5].severity, Some(Severity::Number(_)))
+    );
+    assert_eq!(assembler.format_name(), Some(MIXED_FORMATS));
+    assert_eq!(assembler.misfits(), 2);
+}
+
+#[test]
+fn plain_text_stays_plain() {
+    let formats = Formats::new(None, built_in(Clock::UTC));
+    let mut assembler = Assembler::new(SourceId(1), formats, HashMap::new());
+    let mut out = Vec::new();
+    for (offset, line) in ["starting up", "ready"].iter().enumerate() {
+        assembler.push(&file(), 1, offset as u64, line, &mut out);
+    }
+    assert_eq!(out.len(), 2);
+    assert!(
+        out.iter()
+            .all(|line| line.id.at == file().modified.unwrap())
+    );
+    assert_eq!(assembler.format_name(), None);
+    assert_eq!(assembler.misfits(), 0);
 }
